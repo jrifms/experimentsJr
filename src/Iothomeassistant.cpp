@@ -37,7 +37,7 @@ void HomeAssistant::connectMQTT()
 void HomeAssistant::loop_()
 {
     if(!mqtt.connected()){
-        this.connectMQTT();
+        connectMQTT();
     }else{
         if(DEBUG_MSG){
             Serial.println("[ - Problems in connection mqtt!");
