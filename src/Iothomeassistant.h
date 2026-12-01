@@ -21,7 +21,7 @@ public:
     void setup();
     void connectMQTT();
     void loop_();
-    void sendData(chat buffer[MAX_BUFFER_SEND]);
+    void sendData(char buffer[MAX_BUFFER_SEND]);
 
 private:
     WiFiClient espClient;

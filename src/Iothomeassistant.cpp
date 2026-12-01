@@ -50,7 +50,7 @@ void HomeAssistant::loop_()
 }
 
 //This code is responsable for send data
-void HomeAssistant::sendData(chat buffer[MAX_BUFFER_SEND])
+void HomeAssistant::sendData(char buffer[MAX_BUFFER_SEND])
 {
     mqtt.publish(NAME_DEVICE_SEND_DATA, buffer);
 }
