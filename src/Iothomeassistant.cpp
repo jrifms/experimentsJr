@@ -4,7 +4,7 @@
 HomeAssistant::HomeAssistant()
 {
     //Create two instance for mqtt and espClient
-    mqtt = new PubSubClient()
+    mqtt = new PubSubClient();
     espClient = new WiFiClient();
 
 
