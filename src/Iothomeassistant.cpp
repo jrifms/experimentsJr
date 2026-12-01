@@ -8,7 +8,7 @@ HomeAssistant::HomeAssistant()
     espClient = new WiFiClient();
 
 
-    this->mqtt->setClient(this->espClient);
+    this->mqtt->setClient(*espClient);
     if(DEBUG_MSG){
         Serial.println("[ - Begin the connection with mqtt");
     }
