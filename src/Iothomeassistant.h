@@ -24,8 +24,8 @@ public:
     void sendData(char buffer[MAX_BUFFER_SEND]);
 
 private:
-    WiFiClient espClient;
-    PubSubClient mqtt;
+    WiFiClient *espClient;
+    PubSubClient *mqtt;
 };
 
 #endif
