@@ -1,6 +1,7 @@
 #ifndef HOMEASSISTANT_MQTT_H
 #define HOMEASSISTANT_MQTT_H
 
+#include <WiFi.h>
 #include <PubSubClient.h>
 #include "constants.h"
 
