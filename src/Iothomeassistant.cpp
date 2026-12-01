@@ -9,15 +9,15 @@ HomeAssistant::HomeAssistant() : mqtt(espClient)
 
 void HomeAssistant::setup()
 {
-   mqtt->setServer(MQTT_SERVER, PORT_MQTT);
+   mqtt.setServer(MQTT_SERVER, PORT_MQTT);
 }
 
 // Conectar MQTT
 void HomeAssistant::connectMQTT()
 {
-    while (!mqtt->connected())
+    while (!mqtt.connected())
     {
-        if (mqtt->connect(NAME_DEVICE_HOMEASSISTANT, MQTT_USER, MQTT_PASSWORD))
+        if (mqtt.connect(NAME_DEVICE_HOMEASSISTANT, MQTT_USER, MQTT_PASSWORD))
         {
             if(DEBUG_MSG){
                 Serial.println("MQTT conectado!");
@@ -36,21 +36,21 @@ void HomeAssistant::connectMQTT()
 //This code is responsable for putting in loop for running this project
 void HomeAssistant::loop_()
 {
-    if(!mqtt->connected()){
-        this->connectMQTT();
+    if(!mqtt.connected()){
+        this.connectMQTT();
     }else{
         if(DEBUG_MSG){
             Serial.println("[ - Problems in connection mqtt!");
         }
     }
 
-   mqtt->loop();
+   mqtt.loop();
 }
 
 //This code is responsable for send data
 void HomeAssistant::sendData(char buffer[MAX_BUFFER_SEND])
 {
-   mqtt->publish(NAME_DEVICE_SEND_DATA, buffer);
+   mqtt.publish(NAME_DEVICE_SEND_DATA, buffer);
 }
 
  
